@@ -12,7 +12,7 @@
 //  - Taiwan local elections (KMT 11, DPP 10, independent 1) and nuclear
 //    referendum (7,434,677 yes / 4,557,768 no, 62.79% turnout): Taiwan Central
 //    Election Commission count, via AP / Focus Taiwan, 28-29 Nov 2026
-//  - Ukraine drone night, Russia's 1,246 claim, 9 civilians killed:
+//  - Ukraine drone night, Russia's 1,246 claim, at least 10 civilians killed (AP, 28 Nov 2026 — updated toll; earlier wires said nine):
 //    Reuters, 28 Nov 2026 (the 1,246 figure is Moscow's claim, not verified)
 //  - Falklands oil drilling, ITLOS 18-3: International Tribunal for the Law
 //    of the Sea, 28 Nov 2026
@@ -329,31 +329,31 @@ hline(MX, 680, CW, INK, 2);
 // ---- ROW 3: four conflict / justice stories, 2 x 2 ----
 const CELLW = 466;
 const CY1 = 690;
-const CY2 = 786;
+const CY2 = 802; // +16: Ukraine body now wraps to 3 lines (ends y=800); keeps a gap above the CY2 tags
 function cell(x: number, cy: number, tagLabel: string, color: RGB, head: string, body: string): void {
   tag(x, cy, tagLabel, color);
   drawText(head, x, cy + 32, 3, INK);
   para(body, x, cy + 60, CELLW, 2, INK, 18);
 }
 cell(MX, CY1, "CONFLICT · UKRAINE", RED, "RUSSIA: 1,246 DRONES",
-  "Moscow claims 1,246 drones downed; unverified. Nine civilians killed.");
+  "Moscow claims 1,246 drones downed; unverified. At least 10 civilians killed.");
 cell(RX, CY1, "JUSTICE · FALKLANDS", BLUE, "TRIBUNAL REJECTS OIL BID",
   "ITLOS voted 18-3 it lacked jurisdiction; drilling can proceed.");
 cell(MX, CY2, "CONFLICT · MYANMAR", RED, "WEDDING AIRSTRIKE KILLS 20",
   "Witnesses said about 20 died, including children, at a wedding venue.");
 cell(RX, CY2, "CONFLICT · GULF", RED, "RIYADH MISSILE INTERCEPTED",
   "A Houthi cruise missile destroyed; third weapon type in 72 hours.");
-vline(MX + COLW + 10, CY1, 192, GREY, 1);
-hline(MX, 882, CW, INK, 1);
+vline(MX + COLW + 10, CY1, 206, GREY, 1);
+hline(MX, 896, CW, INK, 1);
 
 // ---- ALSO TODAY strip ----
-drawText("ALSO TODAY: SPAIN VOTES SUNDAY • TWO MSF STAFF KILLED IN GAZA", MX, 892, 2, INK);
+drawText("ALSO TODAY: SPAIN VOTES SUNDAY • TWO MSF STAFF KILLED IN GAZA", MX, 904, 2, INK);
 
 // ---- MARKETS strip: Fri 27 Nov closes, Thanksgiving half session ----
-fillRect(MX, 916, CW, 62, INK);
-drawText("MARKETS — WALL STREET'S BEST WEEK IN OVER A YEAR", MX + 12, 926, 2, WHITE);
-drawText("S&P 500 7,297.49 +1.6%  •  DOW 50,774.94 +1.2%  •  NASDAQ 24,129.50 +2.3%", MX + 12, 946, 2, WHITE);
-drawText("BRENT $95.44 -1.2% FRI, +3.1% WK  •  WTI $83.08 -0.7%", MX + 12, 964, 2, WHITE);
+fillRect(MX, 928, CW, 56, INK);
+drawText("MARKETS — WALL STREET'S BEST WEEK IN OVER A YEAR", MX + 12, 936, 2, WHITE);
+drawText("S&P 500 7,297.49 +1.6%  •  DOW 50,774.94 +1.2%  •  NASDAQ 24,129.50 +2.3%", MX + 12, 954, 2, WHITE);
+drawText("BRENT $95.44 -1.2% FRI, +3.1% WK  •  WTI $83.08 -0.7%", MX + 12, 970, 2, WHITE);
 
 // ---- footer: sources ----
 drawText("Sources: AP · Reuters · AAP · Taiwan CEC · WSJ, 28 Nov 2026", MX, 988, 2, GREY);
